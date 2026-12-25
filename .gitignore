@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+backup-*/
+.env
+*.log
+.clawd.*
+/*.json
+/*.json.*
