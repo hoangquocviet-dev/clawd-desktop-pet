@@ -1,13 +1,14 @@
-name: Python Syntax & Lint Check
+name: CI Tests (PR Gate)
 
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
-  verify:
+  test-ubuntu:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,4 +16,18 @@ jobs:
         with:
           python-version: "3.13"
       - name: Compile-check all Python modules
-        run: python -W error -m compileall -q main.py clawd
+        run: python -W error -m compileall -q main.py clawd tests
+      - name: Run unit and asset integrity tests
+        run: python -m unittest discover -s tests -v
+
+  test-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Compile-check all Python modules
+        run: python -W error -m compileall -q main.py clawd tests
+      - name: Run unit and asset integrity tests
+        run: python -m unittest discover -s tests -v

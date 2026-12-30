@@ -1,49 +1,77 @@
 # Clawd Desktop Pet
 
-An interactive pixel desktop companion for Windows built with Python, PySide6, Win32 APIs, and Windows UI Automation. Runs smoothly at 60 FPS on top of application windows, popups, and desktop icons with click-through transparent rendering.
+Thú cưng pixel tương tác chạy ở 60 FPS trên Windows, viết bằng Python, PySide6, Win32 APIs và Windows UI Automation. Clawd chạy mượt phía trên các cửa sổ ứng dụng, popup và icon Desktop với lớp phủ trong suốt xuyên click (không cướp focus `Alt+Tab`).
 
-## Key Features
-- **Always-on-top 60 FPS Overlay**: Transparent click-through rendering with DPI scaling support (100% / 125% / 150%) and no `Alt+Tab` focus stealing.
-- **Full-Desktop Spatial Awareness**: Walks, sits, and climbs along active window edges, popups, and desktop icons, tracking windows smoothly as you drag them.
-- **Virtual Occlusion & Peeking**: Hides behind window borders, taskbar, or screen edges and peeks out to follow your cursor.
-- **Rich Animations & Mini-Activities**: Rocket launch, running jump, parachute glide, typing-speed sync (count-only, never logs keystrokes), system audio dancing, weather effects, sticky notes, reminders, and Pomodoro break nudges.
-- **Hybrid AI Director (Optional)**: Supports Google Gemini (`GEMINI_API_KEY`), any OpenAI-compatible endpoint (including local Ollama), or works completely offline in **Local Smart Mode**.
+## Tính năng chính
 
-## Quick Start
+- **Lớp phủ 60 FPS trong suốt, xuyên click**: Hỗ trợ DPI scaling (100% / 125% / 150%) và không cản thao tác làm việc.
+- **Nhận diện không gian toàn Desktop**: Tự động đi bộ, ngồi, trèo lên mép cửa sổ đang mở, popup và các icon ngoài Desktop; tự bám theo khi bạn kéo di chuyển cửa sổ.
+- **Ẩn nấp và ló đầu theo chuột**: Biết nấp sau viền cửa sổ, thanh Taskbar hoặc cạnh màn hình rồi ló ra nhìn theo con trỏ.
+- **Nhiều hoạt ảnh và tiện ích nhỏ**: Bắn tên lửa, chạy nhảy, nhảy dù, đồng bộ tốc độ gõ phím (chỉ đếm nhịp, không bao giờ lưu nội dung phím), nhảy theo nhạc hệ thống, hiệu ứng thời tiết, ghi chú dán (sticky notes), hẹn giờ nhắc nhở bằng tiếng Việt và nhắc nghỉ Pomodoro.
+- **AI Director (tùy chọn)**: Hỗ trợ Google Gemini (`GEMINI_API_KEY`), endpoint tương thích OpenAI (kể cả Ollama chạy local), hoặc chạy hoàn toàn offline ở chế độ **Local Smart Mode** khi không có API key.
 
-### 1. Install Dependencies
-```bash
+## Cách tải và cài đặt (cho người mới)
+
+![Hướng dẫn tải, cài đặt và sử dụng Clawd Desktop Pet](assets/guide-setup.png)
+
+### 1. Tải mã nguồn và giải nén
+1. Bấm nút màu xanh lá **`<> Code`** ở đầu trang GitHub rồi chọn **`Download ZIP`**.
+2. Vào thư mục `Downloads`, chuột phải file `clawd-desktop-pet-main.zip` chọn **`Extract All...` (Giải nén tất cả)** -> `Extract`.
+3. Đảm bảo máy đã cài Python 3.10+ (tải tại `python.org`, nhớ tích chọn *Add Python to PATH*).
+
+### 2. Cài đặt thư viện
+Mở Terminal / PowerShell trong thư mục vừa giải nén và chạy:
+
+```powershell
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 2. Optional AI Configuration
-Copy `.env.example` to `.env` and add your API key (or configure it inside the in-app **Settings** dialog):
-```bash
+### 3. Cấu hình AI (không bắt buộc)
+Sao chép `.env.example` thành `.env` và điền API key (hoặc nhập trực tiếp trong cửa sổ **Settings** của app):
+
+```powershell
 copy .env.example .env
 ```
-If no key is provided, Clawd automatically runs in **Local Smart Mode**.
 
-### 3. Run
-```bash
+Nếu không điền key, Clawd tự động chạy offline ở **Local Smart Mode**.
+
+### 4. Chạy ứng dụng
+```powershell
 python main.py
 ```
-Or double-click `run.bat`. Right-click Clawd or the System Tray icon to open Settings, toggle startup with Windows, or exit.
+Từ các lần sau bạn chỉ cần bấm đúp `run.bat`. Để tùy chỉnh, chuột phải trực tiếp lên Clawd hoặc bấm mũi tên `^` ở góc dưới bên phải thanh Taskbar -> chuột phải icon Clawd để mở **Settings**, bật tự khởi động cùng Windows hoặc thoát.
 
-## Project Structure
-- `main.py` — Entry point (`clawd/app.py`).
-- `clawd/brain/` — State machine, autonomy loop, stats, reminders, notes, and mini-games (`ball.py`, `bone.py`, `kite.py`, `puppy.py`).
-- `clawd/render/` — Pixel-art renderer, palette, furniture, toys, HUD panels, and effects.
-- `clawd/ui/` — Frameless transparent overlay, input handling, quick chat, settings dialog, and tray menu.
-- `clawd/system/` — Win32 API wrapper, UI Automation scanner, window/icon geometry, audio meter, typing cadence meter, weather, and startup integration.
-- `clawd/ai/` — Pluggable AI director (Gemini, OpenAI-compatible, and offline fallback).
-- `clawd/config.py`, `clawd/paths.py`, `clawd/storage.py` — Typed config with automatic backup recovery (`config.backup.json`) and background file persistence.
+## Cấu trúc dự án
 
-## Build Standalone Executable
-```bash
+- `main.py` — Điểm khởi chạy (`clawd/app.py`).
+- `clawd/brain/` — Máy trạng thái, vòng lặp tự chủ, chỉ số, nhắc nhở (`reminder_parser.py`), ghi chú và mini-game (`ball.py`, `bone.py`, `kite.py`, `puppy.py`).
+- `clawd/render/` — Bộ vẽ pixel-art, bảng màu, đồ nội thất, đồ chơi, HUD và hiệu ứng.
+- `clawd/ui/` — Lớp phủ trong suốt, xử lý chuột, quick chat, cửa sổ Settings và menu khay hệ thống.
+- `clawd/system/` — Win32 API, UI Automation scanner, đọc hình học cửa sổ/icon, đo âm thanh, đo nhịp gõ, thời tiết và khởi động cùng Windows.
+- `clawd/ai/` — AI Director (Gemini, OpenAI-compatible và chế độ offline fallback).
+- `clawd/config.py`, `clawd/paths.py`, `clawd/storage.py` — Cấu hình có tự động khôi phục backup (`config.backup.json`).
+
+## Đóng gói file `.exe` độc lập
+
+```powershell
 .venv\Scripts\python.exe -m PyInstaller --noconfirm ClawdPet.spec
 ```
 
-## License
-MIT License — see [LICENSE](LICENSE) for details.
+## Đóng góp (Pull Request)
+
+Đây là dự án mã nguồn mở chung cho cộng đồng theo giấy phép MIT. Nếu bạn có ý tưởng thêm hoạt ảnh, đồ chơi, skin pixel mới, sửa lỗi hoặc cải thiện hiệu năng, cứ thoải mái mở **Issue** hoặc gửi **Pull Request** — mình sẽ review và merge vào để mọi người cùng dùng.
+
+### Chạy kiểm thử trước khi gửi PR
+
+Mọi Pull Request sẽ tự động chạy CI (Ubuntu + Windows). Bạn có thể tự chạy bộ test trên máy trước khi gửi PR:
+
+```powershell
+python -W error -m compileall -q main.py clawd
+python -m unittest discover -s tests -v
+```
+
+## Giấy phép
+
+Phát hành theo giấy phép [MIT License](LICENSE).
